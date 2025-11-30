@@ -1,0 +1,97 @@
+:root {
+    --bg-color: #f8f9fa;
+    --text-color: #333;
+    --accent-color: #6200ea;
+    --overlay-bg: rgba(255, 255, 255, 0.9);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden; /* Prevent scrolling */
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 600px; /* Mobile focused */
+    margin: 0 auto;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+#zoom-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: 0 0;
+    transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#alphabet-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none; /* Let clicks pass through to grid (if we used grid overlay) or handle on container */
+}
+
+#tracing-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Initially disabled */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+#tracing-canvas.active {
+    pointer-events: auto;
+    opacity: 1;
+    cursor: crosshair;
+}
+
+#ui-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+    z-index: 20;
+}
+
+#instruction-text {
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: inline-block;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.zoomed-in #instruction-text {
+    opacity: 0; /* Hide instruction when zoomed in, or change text */
+}
